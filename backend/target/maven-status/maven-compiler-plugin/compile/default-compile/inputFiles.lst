@@ -1,0 +1,17 @@
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\config\SecurityConfig.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\controller\AdminController.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\controller\AuthController.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\controller\CustomerController.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\dto\LoginRequest.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\dto\PasswordChangeRequest.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\dto\RegistrationRequest.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\entity\Customer.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\entity\Loan.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\entity\LoanStatus.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\entity\Transaction.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\jwt\JwtFilter.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\jwt\JwtService.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\repository\CustomerRepository.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\repository\LoanRepository.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\repository\TransactionRepository.java
+D:\kosio\кариера\Experian\workshop-project\backend\src\main\java\com\example\backend\WorkshopProjectApplication.java

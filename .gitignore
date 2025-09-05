@@ -1,0 +1,27 @@
+# Backend (Spring Boot / Maven)
+backend/*.log
+backend/.idea/
+backend/*.iml
+backend/*.iws
+backend/out/
+backend/src/main/resources/application.properties
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Flyway/Database
+backend/flyway/sql/*.lock
+
+
+# VS Code
+.vscode/
+
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
