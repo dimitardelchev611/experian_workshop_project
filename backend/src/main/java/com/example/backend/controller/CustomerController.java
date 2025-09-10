@@ -2,9 +2,10 @@ package com.example.backend.controller;
 
 import com.example.backend.dto.PasswordChangeRequest;
 import com.example.backend.entity.Customer;
-import com.example.backend.entity.Transaction;
+import com.example.backend.entity.transaction.Transaction;
 import com.example.backend.repository.CustomerRepository;
 import com.example.backend.repository.TransactionRepository;
+import com.example.backend.service.CustomerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -22,26 +23,19 @@ public class CustomerController {
     private final CustomerRepository customerRepo;
     private final TransactionRepository transactionRepo;
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final CustomerService customerService;
 
     public CustomerController(CustomerRepository customerRepo,
-                              TransactionRepository transactionRepo) {
+                              TransactionRepository transactionRepo, CustomerService customerService) {
         this.customerRepo = customerRepo;
         this.transactionRepo = transactionRepo;
+        this.customerService = customerService;
     }
 
 
     @GetMapping("/{id}")
-    public ResponseEntity<Customer> getById(@PathVariable Long id,
-                                            @AuthenticationPrincipal UserDetails userDetails) {
-        Customer customer = customerRepo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found"));
-
-        // Ensure that the authenticated user is the owner of the customer
-        if (!customer.getEmail().equals(userDetails.getUsername())) {
-            return ResponseEntity.status(403).build(); // Forbidden
-        }
-
-        return ResponseEntity.ok(customer);
+    public ResponseEntity<Customer> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(customerService.getCustomerById(id));
     }
 
     @PutMapping("/{id}")

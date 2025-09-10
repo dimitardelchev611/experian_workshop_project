@@ -1,5 +1,6 @@
 package com.example.backend.entity;
 
+import com.example.backend.entity.status.LoanStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

@@ -1,23 +1,19 @@
 package com.example.backend.controller;
 
 import com.example.backend.dto.LoginRequest;
+import com.example.backend.dto.PasswordChangeRequest;
 import com.example.backend.dto.RegistrationRequest;
 import com.example.backend.entity.Customer;
 import com.example.backend.jwt.JwtService;
-import com.example.backend.repository.CustomerRepository;
+
+import com.example.backend.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
+
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -25,33 +21,24 @@ import java.util.Map;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private final AuthenticationManager authenticationManager;
+    private final AuthService authService;
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
-    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-    public AuthController(AuthenticationManager authenticationManager,
+    public AuthController(AuthService authService,
                           JwtService jwtService,
                           UserDetailsService userDetailsService) {
-        this.authenticationManager = authenticationManager;
+        this.authService = authService;
         this.jwtService = jwtService;
         this.userDetailsService = userDetailsService;
     }
 
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> login(@RequestBody @Valid LoginRequest request) {
-        // Authenticate user
-        Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        request.getEmail(),
-                        request.getPassword()
-                )
-        );
+        Customer customer = authService.login(request);
 
-        // Load user details
-        UserDetails userDetails = userDetailsService.loadUserByUsername(request.getEmail());
+        UserDetails userDetails = userDetailsService.loadUserByUsername(customer.getEmail());
 
-        // Generate JWT
         String token = jwtService.generateToken(userDetails);
 
         return ResponseEntity.ok(Map.of("token", token));
@@ -59,17 +46,16 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody @Valid RegistrationRequest request) {
-        if (((CustomerRepository) userDetailsService).findByEmail(request.getEmail()).isPresent()) {
-            return ResponseEntity.badRequest().body("Email already registered");
-        }
-
-        Customer customer = new Customer();
-        customer.setEmail(request.getEmail());
-        customer.setFullName(request.getFullName());
-        customer.setPassword(passwordEncoder.encode(request.getPassword()));
-
-        ((CustomerRepository) userDetailsService).save(customer);
-
+        authService.register(request);
         return ResponseEntity.ok("User registered successfully");
+    }
+
+    @PutMapping("/change-password")
+    public ResponseEntity<String> changePassword(
+            @RequestParam Long customerId,
+            @RequestBody @Valid PasswordChangeRequest request
+    ) {
+        authService.changePassword(customerId, request.getNewPassword());
+        return ResponseEntity.ok("Password updated successfully");
     }
 }

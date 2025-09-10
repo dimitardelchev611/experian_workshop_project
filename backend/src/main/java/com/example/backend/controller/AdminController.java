@@ -2,8 +2,8 @@ package com.example.backend.controller;
 
 import com.example.backend.entity.Customer;
 import com.example.backend.entity.Loan;
-import com.example.backend.entity.LoanStatus;
-import com.example.backend.entity.Transaction;
+import com.example.backend.entity.status.LoanStatus;
+import com.example.backend.entity.transaction.Transaction;
 import com.example.backend.repository.CustomerRepository;
 import com.example.backend.repository.LoanRepository;
 import com.example.backend.repository.TransactionRepository;

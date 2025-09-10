@@ -1,4 +1,4 @@
-package com.example.backend.entity;
+package com.example.backend.entity.status;
 
 public enum LoanStatus {
     PENDING,
